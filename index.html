@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪 — ALL MARKETS CANDLE UI</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700;800;900&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Share Tech Mono', monospace;
+            font-weight: 700;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #0b0e14;
+            color: #00ff66;
+        }
+
+        #bg-frame {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            z-index: 1;
+        }
+
+        .hud-font {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 14px rgba(0, 255, 102, 0.45), inset 0 0 8px rgba(0, 255, 102, 0.2); }
+            50% { box-shadow: 0 0 22px rgba(0, 229, 255, 0.65), inset 0 0 12px rgba(0, 229, 255, 0.3); }
+        }
+
+        #float-icon {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #131b26, #06090e);
+            border: 2px solid #00ff66;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: grab;
+            z-index: 9999;
+            touch-action: none;
+            animation: pulseGlow 2.4s infinite ease-in-out;
+        }
+
+        #auth-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 226px;
+            background: #0d121a;
+            border: 1.5px solid #00ff66;
+            border-radius: 12px;
+            padding: 14px 12px;
+            display: none;
+            z-index: 10000;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.95), 0 0 22px rgba(0, 255, 102, 0.3);
+        }
+
+        .auth-brand {
+            font-size: 10px;
+            color: #00ff66;
+            margin-bottom: 8px;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 6px 8px;
+            background: #06090e;
+            border: 1px solid #1e2d3d;
+            border-radius: 6px;
+            color: #00ff66;
+            font-size: 11px;
+            text-align: center;
+            margin-bottom: 8px;
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .auth-rem {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 9px;
+            color: #94a3b8;
+            margin-bottom: 9px;
+            cursor: pointer;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 6.5px;
+            background: linear-gradient(90deg, #00e676, #00b0ff);
+            border: none;
+            border-radius: 6px;
+            color: #05080c;
+            font-size: 9.5px;
+            cursor: pointer;
+        }
+
+        #auth-err {
+            color: #ff3b5c;
+            font-size: 8.5px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        #candle-window {
+            position: fixed;
+            top: 85px;
+            left: 18px;
+            width: 242px;
+            max-width: calc(100vw - 36px);
+            display: none;
+            z-index: 9999;
+            background: linear-gradient(180deg, #121722 0%, #0b0e14 100%);
+            border: 1.5px solid #00ff66;
+            border-radius: 12px;
+            padding: 8px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.94), 0 0 20px rgba(0, 255, 102, 0.25);
+        }
+
+        .win-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            padding: 4px 6px;
+            margin-bottom: 6px;
+            border-radius: 8px;
+            background: rgba(0, 255, 102, 0.08);
+            border: 1px solid rgba(0, 255, 102, 0.3);
+            cursor: grab;
+            touch-action: none;
+        }
+
+        .win-title {
+            font-size: 7.8px;
+            color: #00ff66;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .win-sub {
+            font-size: 6px;
+            color: #00e5ff;
+        }
+
+        .close-btn {
+            font-size: 6px;
+            padding: 2px 6px;
+            border-radius: 5px;
+            border: 1px solid #ff3b5c;
+            background: rgba(255, 59, 92, 0.2);
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .ctrl-row {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 6px;
+        }
+
+        .market-select, .tf-select {
+            background: #080b10;
+            color: #e2e8f0;
+            border: 1px solid #1e293b;
+            border-radius: 6px;
+            padding: 4px 5px;
+            font-size: 7.2px;
+            outline: none;
+        }
+
+        .market-select {
+            flex: 1;
+            color: #00e5ff;
+        }
+
+        .tf-select {
+            width: 52px;
+            color: #00ff66;
+            text-align: center;
+        }
+
+        .chart-wrap {
+            position: relative;
+            width: 100%;
+            height: 124px;
+            background: #070a0f;
+            border: 1px solid #1c2533;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        #candle-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .chart-badge {
+            position: absolute;
+            top: 5px;
+            left: 6px;
+            font-size: 6.3px;
+            padding: 2px 5px;
+            border-radius: 4px;
+            background: rgba(11, 14, 20, 0.85);
+            border: 1px solid #1e293b;
+            color: #94a3b8;
+            max-width: 132px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .timer-pill {
+            position: absolute;
+            top: 5px;
+            right: 6px;
+            font-size: 7px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: rgba(0, 229, 255, 0.15);
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            color: #00e5ff;
+        }
+
+        .status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 6px;
+            border-radius: 7px;
+            background: #080b10;
+            border: 1px solid #1c2533;
+            font-size: 7px;
+        }
+
+        .dir-tag {
+            padding: 1.5px 6px;
+            border-radius: 4px;
+            font-size: 7px;
+        }
+
+        .dir-up {
+            background: rgba(14, 203, 129, 0.18);
+            color: #0ecb81;
+            border: 1px solid rgba(14, 203, 129, 0.45);
+        }
+
+        .dir-down {
+            background: rgba(246, 70, 93, 0.18);
+            color: #f6465d;
+            border: 1px solid rgba(246, 70, 93, 0.45);
+        }
+    </style>
+</head>
+<body>
+
+    <iframe id="bg-frame" src="https://market-qx.info/en/sign-in/" loading="lazy"></iframe>
+
+    <div id="float-icon" title="Open Candle UI">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="10" y1="5" x2="10" y2="31" stroke="#0ECB81" stroke-width="2" stroke-linecap="round"/>
+            <rect x="7" y="11" width="6" height="13" rx="1.2" fill="#0ECB81"/>
+            <line x1="18" y1="8" x2="18" y2="32" stroke="#F6465D" stroke-width="2" stroke-linecap="round"/>
+            <rect x="15" y="14" width="6" height="11" rx="1.2" fill="#F6465D"/>
+            <line x1="26" y1="4" x2="26" y2="27" stroke="#0ECB81" stroke-width="2" stroke-linecap="round"/>
+            <rect x="23" y="8" width="6" height="13" rx="1.2" fill="#0ECB81"/>
+        </svg>
+    </div>
+
+    <div id="auth-box">
+        <div class="auth-brand hud-font">𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪</div>
+        <input type="password" id="pass-field" class="auth-input" placeholder="ENTER PASSWORD" />
+        <label class="auth-rem">
+            <input type="checkbox" id="rem-check" checked /> Remember Password
+        </label>
+        <button type="button" class="auth-btn hud-font" onclick="unlockOverlay()">UNLOCK CANDLE UI</button>
+        <div id="auth-err">WRONG PASSWORD!</div>
+    </div>
+
+    <div id="candle-window">
+        <div class="win-header" id="win-drag">
+            <div>
+                <div class="win-title hud-font">𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪</div>
+                <div class="win-sub">ALL MARKETS CANDLE UI</div>
+            </div>
+            <button type="button" class="close-btn hud-font" onclick="toggleWindow(false)">HIDE</button>
+        </div>
+
+        <div class="ctrl-row">
+            <select id="market-sel" class="market-select" onchange="resetMarketCandles()">
+                <optgroup label="OTC Currencies">
+                    <option value="EUR/USD (OTC)">EUR/USD (OTC)</option>
+                    <option value="GBP/USD (OTC)">GBP/USD (OTC)</option>
+                    <option value="USD/JPY (OTC)">USD/JPY (OTC)</option>
+                    <option value="USD/CHF (OTC)">USD/CHF (OTC)</option>
+                    <option value="USD/CAD (OTC)">USD/CAD (OTC)</option>
+                    <option value="AUD/USD (OTC)">AUD/USD (OTC)</option>
+                    <option value="NZD/USD (OTC)">NZD/USD (OTC)</option>
+                    <option value="EUR/GBP (OTC)">EUR/GBP (OTC)</option>
+                    <option value="EUR/JPY (OTC)">EUR/JPY (OTC)</option>
+                    <option value="GBP/JPY (OTC)">GBP/JPY (OTC)</option>
+                    <option value="AUD/CAD (OTC)">AUD/CAD (OTC)</option>
+                    <option value="AUD/CHF (OTC)">AUD/CHF (OTC)</option>
+                    <option value="AUD/JPY (OTC)">AUD/JPY (OTC)</option>
+                    <option value="CAD/CHF (OTC)">CAD/CHF (OTC)</option>
+                    <option value="CAD/JPY (OTC)">CAD/JPY (OTC)</option>
+                    <option value="CHF/JPY (OTC)">CHF/JPY (OTC)</option>
+                    <option value="EUR/AUD (OTC)">EUR/AUD (OTC)</option>
+                    <option value="EUR/CAD (OTC)">EUR/CAD (OTC)</option>
+                    <option value="EUR/CHF (OTC)">EUR/CHF (OTC)</option>
+                    <option value="EUR/NZD (OTC)">EUR/NZD (OTC)</option>
+                    <option value="GBP/AUD (OTC)">GBP/AUD (OTC)</option>
+                    <option value="GBP/CAD (OTC)">GBP/CAD (OTC)</option>
+                    <option value="GBP/CHF (OTC)">GBP/CHF (OTC)</option>
+                    <option value="GBP/NZD (OTC)">GBP/NZD (OTC)</option>
+                    <option value="NZD/CAD (OTC)">NZD/CAD (OTC)</option>
+                    <option value="NZD/CHF (OTC)">NZD/CHF (OTC)</option>
+                    <option value="NZD/JPY (OTC)">NZD/JPY (OTC)</option>
+                    <option value="USD/BDT (OTC)">USD/BDT (OTC)</option>
+                    <option value="USD/INR (OTC)">USD/INR (OTC)</option>
+                    <option value="USD/BRL (OTC)">USD/BRL (OTC)</option>
+                    <option value="USD/MXN (OTC)">USD/MXN (OTC)</option>
+                    <option value="USD/TRY (OTC)">USD/TRY (OTC)</option>
+                    <option value="USD/ZAR (OTC)">USD/ZAR (OTC)</option>
+                    <option value="USD/SGD (OTC)">USD/SGD (OTC)</option>
+                    <option value="USD/HKD (OTC)">USD/HKD (OTC)</option>
+                </optgroup>
+                <optgroup label="Standard Forex">
+                    <option value="EUR/USD">EUR/USD</option>
+                    <option value="GBP/USD">GBP/USD</option>
+                    <option value="USD/JPY">USD/JPY</option>
+                    <option value="USD/CHF">USD/CHF</option>
+                    <option value="USD/CAD">USD/CAD</option>
+                    <option value="AUD/USD">AUD/USD</option>
+                    <option value="NZD/USD">NZD/USD</option>
+                    <option value="EUR/GBP">EUR/GBP</option>
+                    <option value="EUR/JPY">EUR/JPY</option>
+                    <option value="GBP/JPY">GBP/JPY</option>
+                </optgroup>
+                <optgroup label="Crypto">
+                    <option value="BTC/USD (OTC)">BTC/USD (OTC)</option>
+                    <option value="ETH/USD (OTC)">ETH/USD (OTC)</option>
+                    <option value="SOL/USD (OTC)">SOL/USD (OTC)</option>
+                    <option value="XRP/USD (OTC)">XRP/USD (OTC)</option>
+                    <option value="ADA/USD (OTC)">ADA/USD (OTC)</option>
+                    <option value="DOGE/USD (OTC)">DOGE/USD (OTC)</option>
+                    <option value="LTC/USD (OTC)">LTC/USD (OTC)</option>
+                    <option value="LINK/USD (OTC)">LINK/USD (OTC)</option>
+                    <option value="TON/USD (OTC)">TON/USD (OTC)</option>
+                    <option value="TRX/USD (OTC)">TRX/USD (OTC)</option>
+                </optgroup>
+                <optgroup label="Commodities & Indices">
+                    <option value="GOLD (OTC)">GOLD (OTC)</option>
+                    <option value="SILVER (OTC)">SILVER (OTC)</option>
+                    <option value="UK BRENT OIL (OTC)">UK BRENT OIL (OTC)</option>
+                    <option value="US CRUDE OIL (OTC)">US CRUDE OIL (OTC)</option>
+                    <option value="NATURAL GAS (OTC)">NATURAL GAS (OTC)</option>
+                    <option value="US100 (OTC)">US100 (OTC)</option>
+                    <option value="US500 (OTC)">US500 (OTC)</option>
+                    <option value="DJI30 (OTC)">DJI30 (OTC)</option>
+                    <option value="DAX30 (OTC)">DAX30 (OTC)</option>
+                    <option value="FTSE100 (OTC)">FTSE100 (OTC)</option>
+                </optgroup>
+            </select>
+
+            <select id="tf-sel" class="tf-select" onchange="changeTimeframe()">
+                <option value="5">5S</option>
+                <option value="15">15S</option>
+                <option value="30">30S</option>
+                <option value="60" selected>1M</option>
+            </select>
+        </div>
+
+        <div class="chart-wrap">
+            <canvas id="candle-canvas" width="226" height="124"></canvas>
+            <div class="chart-badge" id="pair-badge">EUR/USD (OTC)</div>
+            <div class="timer-pill hud-font" id="cd-pill">00:59</div>
+        </div>
+
+        <div class="status-bar">
+            <span id="price-lbl" style="color:#cbd5e1;">1.08420</span>
+            <span id="dir-badge" class="dir-tag dir-up hud-font">GREEN CANDLE</span>
+        </div>
+    </div>
+
+    <script>
+        const PASS_CODE = "Zahirul22369";
+        const STORAGE_KEY = "joy_boss_qx_all_markets_v1";
+
+        let isUnlocked = localStorage.getItem(STORAGE_KEY) === "true";
+        let candles = [];
+        let timeframeSec = 60;
+        let candleStartMs = Date.now();
+        let animTimer = null;
+
+        const canvas = document.getElementById("candle-canvas");
+        const ctx = canvas.getContext("2d");
+
+        function toggleWindow(show) {
+            document.getElementById("candle-window").style.display = show ? "block" : "none";
+            document.getElementById("float-icon").style.display = show ? "none" : "flex";
+        }
+
+        function onIconClick() {
+            if (isUnlocked) {
+                toggleWindow(true);
+                startEngine();
+            } else {
+                document.getElementById("auth-err").style.display = "none";
+                document.getElementById("auth-box").style.display = "block";
+            }
+        }
+
+        function unlockOverlay() {
+            const val = document.getElementById("pass-field").value.trim();
+            const rem = document.getElementById("rem-check").checked;
+            if (val === PASS_CODE) {
+                isUnlocked = true;
+                if (rem) localStorage.setItem(STORAGE_KEY, "true");
+                document.getElementById("auth-err").style.display = "none";
+                document.getElementById("auth-box").style.display = "none";
+                toggleWindow(true);
+                startEngine();
+            } else {
+                document.getElementById("auth-err").style.display = "block";
+                document.getElementById("pass-field").value = "";
+            }
+        }
+
+        function getBasePrice(pair) {
+            if (pair.includes("JPY")) return 152.450;
+            if (pair.includes("BDT")) return 119.500;
+            if (pair.includes("INR")) return 84.420;
+            if (pair.includes("BRL")) return 5.840;
+            if (pair.includes("MXN")) return 20.150;
+            if (pair.includes("TRY")) return 34.620;
+            if (pair.includes("ZAR")) return 18.120;
+            if (pair.includes("SGD")) return 1.342;
+            if (pair.includes("HKD")) return 7.785;
+            if (pair.includes("BTC")) return 96420.0;
+            if (pair.includes("ETH")) return 3420.5;
+            if (pair.includes("SOL")) return 215.4;
+            if (pair.includes("XRP")) return 1.482;
+            if (pair.includes("ADA")) return 0.945;
+            if (pair.includes("DOGE")) return 0.384;
+            if (pair.includes("LTC")) return 94.60;
+            if (pair.includes("LINK")) return 18.25;
+            if (pair.includes("TON")) return 5.74;
+            if (pair.includes("TRX")) return 0.214;
+            if (pair.includes("GOLD")) return 2645.8;
+            if (pair.includes("SILVER")) return 31.45;
+            if (pair.includes("OIL")) return 73.85;
+            if (pair.includes("GAS")) return 3.12;
+            if (pair.includes("US100")) return 21240.0;
+            if (pair.includes("US500")) return 5980.0;
+            if (pair.includes("DJI30")) return 44250.0;
+            if (pair.includes("DAX30")) return 19840.0;
+            if (pair.includes("FTSE100")) return 8290.0;
+            return 1.08450;
+        }
+
+        function getStepSize(pair) {
+            if (pair.includes("JPY") || pair.includes("BDT") || pair.includes("INR") || pair.includes("MXN") || pair.includes("TRY") || pair.includes("ZAR")) return 0.045;
+            if (pair.includes("BTC")) return 45.0;
+            if (pair.includes("ETH") || pair.includes("US100") || pair.includes("US500") || pair.includes("DJI30") || pair.includes("DAX30") || pair.includes("FTSE100")) return 4.2;
+            if (pair.includes("GOLD") || pair.includes("SOL") || pair.includes("LTC")) return 1.8;
+            if (pair.includes("SILVER") || pair.includes("OIL") || pair.includes("LINK") || pair.includes("TON")) return 0.08;
+            if (pair.includes("GAS") || pair.includes("XRP") || pair.includes("ADA") || pair.includes("DOGE") || pair.includes("TRX")) return 0.008;
+            return 0.00035;
+        }
+
+        function getDecimals(pair) {
+            if (pair.includes("BTC") || pair.includes("ETH") || pair.includes("GOLD") || pair.includes("SILVER") || pair.includes("OIL") || pair.includes("SOL") || pair.includes("LTC") || pair.includes("LINK") || pair.includes("TON") || pair.includes("US100") || pair.includes("US500") || pair.includes("DJI30") || pair.includes("DAX30") || pair.includes("FTSE100")) return 2;
+            if (pair.includes("JPY") || pair.includes("BDT") || pair.includes("INR") || pair.includes("BRL") || pair.includes("MXN") || pair.includes("TRY") || pair.includes("ZAR") || pair.includes("SGD") || pair.includes("HKD") || pair.includes("GAS")) return 3;
+            return 5;
+        }
+
+        function resetMarketCandles() {
+            const pair = document.getElementById("market-sel").value;
+            document.getElementById("pair-badge").textContent = pair;
+            const base = getBasePrice(pair);
+            const step = getStepSize(pair);
+
+            candles = [];
+            let prevClose = base;
+            for (let i = 0; i < 14; i++) {
+                const open = prevClose;
+                const delta = (Math.random() - 0.48) * step * 2.2;
+                const close = open + delta;
+                const high = Math.max(open, close) + Math.random() * step * 0.9;
+                const low = Math.min(open, close) - Math.random() * step * 0.9;
+                candles.push({ open, high, low, close });
+                prevClose = close;
+            }
+            candleStartMs = Date.now();
+            drawChart();
+        }
+
+        function changeTimeframe() {
+            timeframeSec = parseInt(document.getElementById("tf-sel").value, 10) || 60;
+            candleStartMs = Date.now();
+        }
+
+        function tickSimulation() {
+            if (candles.length === 0) resetMarketCandles();
+
+            const pair = document.getElementById("market-sel").value;
+            const step = getStepSize(pair);
+            const now = Date.now();
+            const elapsed = (now - candleStartMs) / 1000;
+            const rem = Math.max(0, Math.ceil(timeframeSec - elapsed));
+
+            const mins = String(Math.floor(rem / 60)).padStart(2, "0");
+            const secs = String(rem % 60).padStart(2, "0");
+            document.getElementById("cd-pill").textContent = `${mins}:${secs}`;
+
+            let live = candles[candles.length - 1];
+
+            if (elapsed >= timeframeSec) {
+                const newOpen = live.close;
+                const initialMove = (Math.random() - 0.5) * step * 0.6;
+                const newClose = newOpen + initialMove;
+                candles.push({
+                    open: newOpen,
+                    high: Math.max(newOpen, newClose),
+                    low: Math.min(newOpen, newClose),
+                    close: newClose
+                });
+                if (candles.length > 15) candles.shift();
+                candleStartMs = now;
+                live = candles[candles.length - 1];
+            } else {
+                const jitter = (Math.random() - 0.49) * step * 0.55;
+                live.close += jitter;
+                if (live.close > live.high) live.high = live.close;
+                if (live.close < live.low) live.low = live.close;
+            }
+
+            document.getElementById("price-lbl").textContent = live.close.toFixed(getDecimals(pair));
+
+            const dirEl = document.getElementById("dir-badge");
+            if (live.close >= live.open) {
+                dirEl.textContent = "GREEN CANDLE";
+                dirEl.className = "dir-tag dir-up hud-font";
+            } else {
+                dirEl.textContent = "RED CANDLE";
+                dirEl.className = "dir-tag dir-down hud-font";
+            }
+
+            drawChart();
+        }
+
+        function drawChart() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
+            ctx.lineWidth = 1;
+            for (let gx = 25; gx < w; gx += 35) {
+                ctx.beginPath();
+                ctx.moveTo(gx, 0);
+                ctx.lineTo(gx, h);
+                ctx.stroke();
+            }
+            for (let gy = 22; gy < h; gy += 26) {
+                ctx.beginPath();
+                ctx.moveTo(0, gy);
+                ctx.lineTo(w, gy);
+                ctx.stroke();
+            }
+
+            if (candles.length === 0) return;
+
+            let minP = Infinity;
+            let maxP = -Infinity;
+            candles.forEach((c) => {
+                if (c.low < minP) minP = c.low;
+                if (c.high > maxP) maxP = c.high;
+            });
+
+            const pad = (maxP - minP) * 0.18 || 0.0001;
+            minP -= pad;
+            maxP += pad;
+
+            const toY = (price) => h - 10 - ((price - minP) / (maxP - minP)) * (h - 28);
+
+            const slotW = (w - 18) / candles.length;
+            const bodyW = Math.max(5, slotW * 0.56);
+
+            candles.forEach((c, idx) => {
+                const xCenter = 10 + idx * slotW + slotW / 2;
+                const isBull = c.close >= c.open;
+                const color = isBull ? "#0ecb81" : "#f6465d";
+
+                const yHigh = toY(c.high);
+                const yLow = toY(c.low);
+                const yOpen = toY(c.open);
+                const yClose = toY(c.close);
+
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 1.3;
+                ctx.beginPath();
+                ctx.moveTo(xCenter, yHigh);
+                ctx.lineTo(xCenter, yLow);
+                ctx.stroke();
+
+                const topY = Math.min(yOpen, yClose);
+                const bodyH = Math.max(2.5, Math.abs(yClose - yOpen));
+                ctx.fillStyle = color;
+                ctx.fillRect(xCenter - bodyW / 2, topY, bodyW, bodyH);
+
+                if (idx === candles.length - 1) {
+                    ctx.strokeStyle = "rgba(0, 229, 255, 0.55)";
+                    ctx.setLineDash([3, 3]);
+                    ctx.beginPath();
+                    ctx.moveTo(0, yClose);
+                    ctx.lineTo(w, yClose);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                }
+            });
+        }
+
+        function startEngine() {
+            if (candles.length === 0) resetMarketCandles();
+            if (!animTimer) {
+                animTimer = setInterval(tickSimulation, 350);
+            }
+        }
+
+        function makeDraggable(target, handle, onTap) {
+            let dragging = false, moved = false, startX = 0, startY = 0, origL = 0, origT = 0;
+
+            function onDown(x, y) {
+                const rect = target.getBoundingClientRect();
+                origL = rect.left;
+                origT = rect.top;
+                startX = x;
+                startY = y;
+                dragging = true;
+                moved = false;
+                target.style.left = `${origL}px`;
+                target.style.top = `${origT}px`;
+                target.style.right = "auto";
+            }
+
+            function onMove(x, y) {
+                if (!dragging) return;
+                const dx = x - startX;
+                const dy = y - startY;
+                if (Math.hypot(dx, dy) > 6) moved = true;
+                const maxL = window.innerWidth - target.offsetWidth - 4;
+                const maxT = window.innerHeight - target.offsetHeight - 4;
+                target.style.left = `${Math.max(4, Math.min(maxL, origL + dx))}px`;
+                target.style.top = `${Math.max(4, Math.min(maxT, origT + dy))}px`;
+            }
+
+            function onUp() {
+                if (!dragging) return;
+                dragging = false;
+                if (!moved && typeof onTap === "function") onTap();
+            }
+
+            handle.addEventListener("touchstart", (e) => {
+                if (e.target.closest("button") || e.target.closest("select") || e.target.closest("input")) return;
+                if (e.touches.length === 1) onDown(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+
+            handle.addEventListener("touchmove", (e) => {
+                if (!dragging || e.touches.length !== 1) return;
+                e.preventDefault();
+                onMove(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: false });
+
+            handle.addEventListener("touchend", onUp);
+
+            handle.addEventListener("mousedown", (e) => {
+                if (e.target.closest("button") || e.target.closest("select") || e.target.closest("input")) return;
+                onDown(e.clientX, e.clientY);
+                const mm = (ev) => onMove(ev.clientX, ev.clientY);
+                const mu = () => {
+                    document.removeEventListener("mousemove", mm);
+                    document.removeEventListener("mouseup", mu);
+                    onUp();
+                };
+                document.addEventListener("mousemove", mm);
+                document.addEventListener("mouseup", mu);
+            });
+        }
+
+        document.getElementById("pass-field").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") unlockOverlay();
+        });
+
+        makeDraggable(document.getElementById("float-icon"), document.getElementById("float-icon"), onIconClick);
+        makeDraggable(document.getElementById("candle-window"), document.getElementById("win-drag"), null);
+    </script>
+</body>
+</html>
