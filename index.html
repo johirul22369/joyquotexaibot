@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪 — ALL MARKETS CANDLE UI</title>
+    <title>𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪 — GORGEOUS CANDLE UI</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700;800;900&display=swap');
 
@@ -18,11 +18,12 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        html, body {
+        html,
+        body {
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background: #0b0e14;
+            background: #070a10;
             color: #00ff66;
         }
 
@@ -42,19 +43,48 @@
         }
 
         @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 14px rgba(0, 255, 102, 0.45), inset 0 0 8px rgba(0, 255, 102, 0.2); }
-            50% { box-shadow: 0 0 22px rgba(0, 229, 255, 0.65), inset 0 0 12px rgba(0, 229, 255, 0.3); }
+            0%,
+            100% {
+                box-shadow:
+                    0 0 16px rgba(0, 255, 136, 0.55),
+                    0 0 28px rgba(0, 229, 255, 0.25),
+                    inset 0 0 10px rgba(0, 255, 136, 0.25);
+            }
+            50% {
+                box-shadow:
+                    0 0 24px rgba(0, 229, 255, 0.78),
+                    0 0 36px rgba(255, 215, 64, 0.22),
+                    inset 0 0 14px rgba(0, 229, 255, 0.35);
+            }
+        }
+
+        @keyframes borderShimmer {
+            0%,
+            100% {
+                border-color: #00ff88;
+                box-shadow:
+                    0 20px 48px rgba(0, 0, 0, 0.95),
+                    0 0 22px rgba(0, 255, 136, 0.32),
+                    inset 0 0 14px rgba(0, 229, 255, 0.08);
+            }
+            50% {
+                border-color: #00e5ff;
+                box-shadow:
+                    0 20px 48px rgba(0, 0, 0, 0.95),
+                    0 0 26px rgba(0, 229, 255, 0.42),
+                    inset 0 0 16px rgba(0, 255, 136, 0.1);
+            }
         }
 
         #float-icon {
             position: fixed;
             top: 90px;
             right: 20px;
-            width: 56px;
-            height: 56px;
+            width: 58px;
+            height: 58px;
             border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #131b26, #06090e);
-            border: 2px solid #00ff66;
+            background: radial-gradient(circle at 30% 25%, #172233, #06090f);
+            border: 2px solid #00ff88;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -69,30 +99,34 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 226px;
-            background: #0d121a;
-            border: 1.5px solid #00ff66;
-            border-radius: 12px;
-            padding: 14px 12px;
+            width: 236px;
+            background: linear-gradient(165deg, #121926 0%, #090d14 100%);
+            border: 1.5px solid #00ff88;
+            border-radius: 14px;
+            padding: 15px 13px;
             display: none;
             z-index: 10000;
             text-align: center;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.95), 0 0 22px rgba(0, 255, 102, 0.3);
+            box-shadow:
+                0 22px 50px rgba(0, 0, 0, 0.96),
+                0 0 24px rgba(0, 255, 136, 0.35);
         }
 
         .auth-brand {
-            font-size: 10px;
-            color: #00ff66;
-            margin-bottom: 8px;
+            font-size: 10.2px;
+            background: linear-gradient(90deg, #ffd54f, #00ff88, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 9px;
         }
 
         .auth-input {
             width: 100%;
-            padding: 6px 8px;
+            padding: 6.5px 8px;
             background: #06090e;
-            border: 1px solid #1e2d3d;
-            border-radius: 6px;
-            color: #00ff66;
+            border: 1px solid #243447;
+            border-radius: 7px;
+            color: #00ff88;
             font-size: 11px;
             text-align: center;
             margin-bottom: 8px;
@@ -107,19 +141,19 @@
             justify-content: center;
             gap: 5px;
             font-size: 9px;
-            color: #94a3b8;
+            color: #a5b4fc;
             margin-bottom: 9px;
             cursor: pointer;
         }
 
         .auth-btn {
             width: 100%;
-            padding: 6.5px;
-            background: linear-gradient(90deg, #00e676, #00b0ff);
+            padding: 7px;
+            background: linear-gradient(90deg, #00e676, #00e5ff);
             border: none;
-            border-radius: 6px;
+            border-radius: 7px;
             color: #05080c;
-            font-size: 9.5px;
+            font-size: 9.8px;
             cursor: pointer;
         }
 
@@ -132,69 +166,76 @@
 
         #candle-window {
             position: fixed;
-            top: 85px;
-            left: 18px;
-            width: 242px;
-            max-width: calc(100vw - 36px);
+            top: 84px;
+            left: 16px;
+            width: 274px;
+            max-width: calc(100vw - 32px);
             display: none;
             z-index: 9999;
-            background: linear-gradient(180deg, #121722 0%, #0b0e14 100%);
-            border: 1.5px solid #00ff66;
-            border-radius: 12px;
-            padding: 8px;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.94), 0 0 20px rgba(0, 255, 102, 0.25);
+            background:
+                radial-gradient(circle at top right, rgba(0, 229, 255, 0.11), transparent 48%),
+                radial-gradient(circle at bottom left, rgba(0, 255, 136, 0.10), transparent 52%),
+                linear-gradient(175deg, #151d2b 0%, #0b0f18 58%, #070a10 100%);
+            border: 1.5px solid #00ff88;
+            border-radius: 14px;
+            padding: 9px;
+            animation: borderShimmer 3.2s infinite ease-in-out;
         }
 
         .win-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 4px;
-            padding: 4px 6px;
-            margin-bottom: 6px;
-            border-radius: 8px;
-            background: rgba(0, 255, 102, 0.08);
-            border: 1px solid rgba(0, 255, 102, 0.3);
+            gap: 6px;
+            padding: 5px 8px;
+            margin-bottom: 7px;
+            border-radius: 9px;
+            background: linear-gradient(90deg, rgba(0, 255, 136, 0.12), rgba(0, 229, 255, 0.12));
+            border: 1px solid rgba(0, 255, 136, 0.35);
             cursor: grab;
             touch-action: none;
         }
 
         .win-title {
-            font-size: 7.8px;
-            color: #00ff66;
+            font-size: 8.4px;
+            background: linear-gradient(90deg, #ffd54f, #00ff88, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
         .win-sub {
-            font-size: 6px;
-            color: #00e5ff;
+            font-size: 6.2px;
+            color: #7dd3fc;
+            margin-top: 1px;
         }
 
         .close-btn {
-            font-size: 6px;
-            padding: 2px 6px;
-            border-radius: 5px;
-            border: 1px solid #ff3b5c;
-            background: rgba(255, 59, 92, 0.2);
+            font-size: 6.4px;
+            padding: 3px 7px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 59, 92, 0.75);
+            background: linear-gradient(180deg, rgba(255, 59, 92, 0.35), rgba(190, 24, 93, 0.25));
             color: #ffffff;
             cursor: pointer;
         }
 
         .ctrl-row {
             display: flex;
-            gap: 5px;
-            margin-bottom: 6px;
+            gap: 6px;
+            margin-bottom: 7px;
         }
 
-        .market-select, .tf-select {
-            background: #080b10;
+        .market-select,
+        .tf-select {
+            background: #070b12;
             color: #e2e8f0;
-            border: 1px solid #1e293b;
-            border-radius: 6px;
-            padding: 4px 5px;
-            font-size: 7.2px;
+            border: 1px solid #223044;
+            border-radius: 7px;
+            padding: 4.5px 6px;
+            font-size: 7.5px;
             outline: none;
         }
 
@@ -204,20 +245,23 @@
         }
 
         .tf-select {
-            width: 52px;
-            color: #00ff66;
+            width: 56px;
+            color: #00ff88;
             text-align: center;
         }
 
         .chart-wrap {
             position: relative;
             width: 100%;
-            height: 124px;
-            background: #070a0f;
-            border: 1px solid #1c2533;
-            border-radius: 8px;
+            height: 146px;
+            background:
+                radial-gradient(circle at 50% 45%, rgba(0, 229, 255, 0.06), transparent 70%),
+                linear-gradient(180deg, #090e16 0%, #05080d 100%);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 10px;
             overflow: hidden;
-            margin-bottom: 6px;
+            margin-bottom: 7px;
+            box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.85);
         }
 
         #candle-canvas {
@@ -228,15 +272,15 @@
 
         .chart-badge {
             position: absolute;
-            top: 5px;
-            left: 6px;
-            font-size: 6.3px;
-            padding: 2px 5px;
-            border-radius: 4px;
-            background: rgba(11, 14, 20, 0.85);
-            border: 1px solid #1e293b;
-            color: #94a3b8;
-            max-width: 132px;
+            top: 6px;
+            left: 7px;
+            font-size: 6.6px;
+            padding: 2.5px 6px;
+            border-radius: 5px;
+            background: rgba(9, 14, 22, 0.88);
+            border: 1px solid rgba(0, 229, 255, 0.32);
+            color: #bae6fd;
+            max-width: 152px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -244,58 +288,60 @@
 
         .timer-pill {
             position: absolute;
-            top: 5px;
-            right: 6px;
-            font-size: 7px;
-            padding: 2px 6px;
-            border-radius: 4px;
-            background: rgba(0, 229, 255, 0.15);
-            border: 1px solid rgba(0, 229, 255, 0.4);
-            color: #00e5ff;
+            top: 6px;
+            right: 7px;
+            font-size: 7.2px;
+            padding: 2.5px 7px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, rgba(0, 229, 255, 0.22), rgba(0, 255, 136, 0.18));
+            border: 1px solid rgba(0, 229, 255, 0.55);
+            color: #67e8f9;
         }
 
         .status-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 4px 6px;
-            border-radius: 7px;
-            background: #080b10;
-            border: 1px solid #1c2533;
-            font-size: 7px;
+            padding: 5px 8px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, rgba(8, 12, 19, 0.96), rgba(13, 20, 32, 0.96));
+            border: 1px solid #223044;
+            font-size: 7.4px;
         }
 
         .dir-tag {
-            padding: 1.5px 6px;
-            border-radius: 4px;
+            padding: 2px 7px;
+            border-radius: 5px;
             font-size: 7px;
         }
 
         .dir-up {
-            background: rgba(14, 203, 129, 0.18);
-            color: #0ecb81;
-            border: 1px solid rgba(14, 203, 129, 0.45);
+            background: rgba(16, 185, 129, 0.22);
+            color: #34d399;
+            border: 1px solid rgba(52, 211, 153, 0.55);
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.25);
         }
 
         .dir-down {
-            background: rgba(246, 70, 93, 0.18);
-            color: #f6465d;
-            border: 1px solid rgba(246, 70, 93, 0.45);
+            background: rgba(244, 63, 94, 0.22);
+            color: #fb7185;
+            border: 1px solid rgba(251, 113, 133, 0.55);
+            box-shadow: 0 0 10px rgba(244, 63, 94, 0.25);
         }
     </style>
 </head>
 <body>
 
-    <iframe id="bg-frame" src="https://market-qx.info/en/sign-in/" loading="lazy"></iframe>
+    <iframe id="bg-frame" src="https://broker-qx.pro/sign-up/?lid=2454797" loading="lazy"></iframe>
 
     <div id="float-icon" title="Open Candle UI">
-        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="10" y1="5" x2="10" y2="31" stroke="#0ECB81" stroke-width="2" stroke-linecap="round"/>
-            <rect x="7" y="11" width="6" height="13" rx="1.2" fill="#0ECB81"/>
-            <line x1="18" y1="8" x2="18" y2="32" stroke="#F6465D" stroke-width="2" stroke-linecap="round"/>
-            <rect x="15" y="14" width="6" height="11" rx="1.2" fill="#F6465D"/>
-            <line x1="26" y1="4" x2="26" y2="27" stroke="#0ECB81" stroke-width="2" stroke-linecap="round"/>
-            <rect x="23" y="8" width="6" height="13" rx="1.2" fill="#0ECB81"/>
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="10" y1="5" x2="10" y2="31" stroke="#34D399" stroke-width="2.1" stroke-linecap="round"/>
+            <rect x="7" y="10.5" width="6" height="14" rx="1.4" fill="#10B981"/>
+            <line x1="18" y1="7.5" x2="18" y2="32" stroke="#FB7185" stroke-width="2.1" stroke-linecap="round"/>
+            <rect x="15" y="13.5" width="6" height="11.5" rx="1.4" fill="#F43F5E"/>
+            <line x1="26" y1="4" x2="26" y2="27.5" stroke="#38BDF8" stroke-width="2.1" stroke-linecap="round"/>
+            <rect x="23" y="8" width="6" height="13.5" rx="1.4" fill="#00E676"/>
         </svg>
     </div>
 
@@ -313,7 +359,7 @@
         <div class="win-header" id="win-drag">
             <div>
                 <div class="win-title hud-font">𓆩♛𓆪 𝐉𝐎𝐘 𝐁𝐎𝐒𝐒 𓆩♛𓆪</div>
-                <div class="win-sub">ALL MARKETS CANDLE UI</div>
+                <div class="win-sub">GORGEOUS CANDLE VISUAL SUITE</div>
             </div>
             <button type="button" class="close-btn hud-font" onclick="toggleWindow(false)">HIDE</button>
         </div>
@@ -404,20 +450,20 @@
         </div>
 
         <div class="chart-wrap">
-            <canvas id="candle-canvas" width="226" height="124"></canvas>
+            <canvas id="candle-canvas" width="254" height="146"></canvas>
             <div class="chart-badge" id="pair-badge">EUR/USD (OTC)</div>
             <div class="timer-pill hud-font" id="cd-pill">00:59</div>
         </div>
 
         <div class="status-bar">
-            <span id="price-lbl" style="color:#cbd5e1;">1.08420</span>
+            <span id="price-lbl" style="color:#e2e8f0;">1.08420</span>
             <span id="dir-badge" class="dir-tag dir-up hud-font">GREEN CANDLE</span>
         </div>
     </div>
 
     <script>
         const PASS_CODE = "Zahirul22369";
-        const STORAGE_KEY = "joy_boss_qx_all_markets_v1";
+        const STORAGE_KEY = "joy_boss_qx_signup_ui_v1";
 
         let isUnlocked = localStorage.getItem(STORAGE_KEY) === "true";
         let candles = [];
@@ -427,6 +473,90 @@
 
         const canvas = document.getElementById("candle-canvas");
         const ctx = canvas.getContext("2d");
+
+        const MARKET_PROFILES = {
+            "EUR/USD (OTC)": { base: 1.08450, step: 0.00035, decimals: 5 },
+            "GBP/USD (OTC)": { base: 1.27120, step: 0.00042, decimals: 5 },
+            "USD/JPY (OTC)": { base: 152.450, step: 0.045, decimals: 3 },
+            "USD/CHF (OTC)": { base: 0.88320, step: 0.00032, decimals: 5 },
+            "USD/CAD (OTC)": { base: 1.39410, step: 0.00038, decimals: 5 },
+            "AUD/USD (OTC)": { base: 0.65480, step: 0.00030, decimals: 5 },
+            "NZD/USD (OTC)": { base: 0.59140, step: 0.00028, decimals: 5 },
+            "EUR/GBP (OTC)": { base: 0.85290, step: 0.00025, decimals: 5 },
+            "EUR/JPY (OTC)": { base: 165.280, step: 0.050, decimals: 3 },
+            "GBP/JPY (OTC)": { base: 193.740, step: 0.060, decimals: 3 },
+            "AUD/CAD (OTC)": { base: 0.91280, step: 0.00030, decimals: 5 },
+            "AUD/CHF (OTC)": { base: 0.57840, step: 0.00026, decimals: 5 },
+            "AUD/JPY (OTC)": { base: 99.820, step: 0.038, decimals: 3 },
+            "CAD/CHF (OTC)": { base: 0.63350, step: 0.00025, decimals: 5 },
+            "CAD/JPY (OTC)": { base: 109.340, step: 0.042, decimals: 3 },
+            "CHF/JPY (OTC)": { base: 172.560, step: 0.055, decimals: 3 },
+            "EUR/AUD (OTC)": { base: 1.65620, step: 0.00050, decimals: 5 },
+            "EUR/CAD (OTC)": { base: 1.51210, step: 0.00046, decimals: 5 },
+            "EUR/CHF (OTC)": { base: 0.95780, step: 0.00032, decimals: 5 },
+            "EUR/NZD (OTC)": { base: 1.83370, step: 0.00055, decimals: 5 },
+            "GBP/AUD (OTC)": { base: 1.94130, step: 0.00058, decimals: 5 },
+            "GBP/CAD (OTC)": { base: 1.77250, step: 0.00052, decimals: 5 },
+            "GBP/CHF (OTC)": { base: 1.12280, step: 0.00040, decimals: 5 },
+            "GBP/NZD (OTC)": { base: 2.14940, step: 0.00062, decimals: 5 },
+            "NZD/CAD (OTC)": { base: 0.82450, step: 0.00028, decimals: 5 },
+            "NZD/CHF (OTC)": { base: 0.52230, step: 0.00024, decimals: 5 },
+            "NZD/JPY (OTC)": { base: 90.150, step: 0.035, decimals: 3 },
+            "USD/BDT (OTC)": { base: 119.500, step: 0.045, decimals: 3 },
+            "USD/INR (OTC)": { base: 84.420, step: 0.045, decimals: 3 },
+            "USD/BRL (OTC)": { base: 5.840, step: 0.012, decimals: 3 },
+            "USD/MXN (OTC)": { base: 20.150, step: 0.045, decimals: 3 },
+            "USD/TRY (OTC)": { base: 34.620, step: 0.045, decimals: 3 },
+            "USD/ZAR (OTC)": { base: 18.120, step: 0.045, decimals: 3 },
+            "USD/SGD (OTC)": { base: 1.342, step: 0.002, decimals: 3 },
+            "USD/HKD (OTC)": { base: 7.785, step: 0.003, decimals: 3 },
+            "EUR/USD": { base: 1.08450, step: 0.00035, decimals: 5 },
+            "GBP/USD": { base: 1.27120, step: 0.00042, decimals: 5 },
+            "USD/JPY": { base: 152.450, step: 0.045, decimals: 3 },
+            "USD/CHF": { base: 0.88320, step: 0.00032, decimals: 5 },
+            "USD/CAD": { base: 1.39410, step: 0.00038, decimals: 5 },
+            "AUD/USD": { base: 0.65480, step: 0.00030, decimals: 5 },
+            "NZD/USD": { base: 0.59140, step: 0.00028, decimals: 5 },
+            "EUR/GBP": { base: 0.85290, step: 0.00025, decimals: 5 },
+            "EUR/JPY": { base: 165.280, step: 0.050, decimals: 3 },
+            "GBP/JPY": { base: 193.740, step: 0.060, decimals: 3 },
+            "BTC/USD (OTC)": { base: 96420.00, step: 45.0, decimals: 2 },
+            "ETH/USD (OTC)": { base: 3420.50, step: 4.2, decimals: 2 },
+            "SOL/USD (OTC)": { base: 215.40, step: 1.8, decimals: 2 },
+            "XRP/USD (OTC)": { base: 1.48200, step: 0.008, decimals: 5 },
+            "ADA/USD (OTC)": { base: 0.94500, step: 0.008, decimals: 5 },
+            "DOGE/USD (OTC)": { base: 0.38400, step: 0.008, decimals: 5 },
+            "LTC/USD (OTC)": { base: 94.60, step: 1.8, decimals: 2 },
+            "LINK/USD (OTC)": { base: 18.25, step: 0.08, decimals: 2 },
+            "TON/USD (OTC)": { base: 5.74, step: 0.08, decimals: 2 },
+            "TRX/USD (OTC)": { base: 0.21400, step: 0.008, decimals: 5 },
+            "GOLD (OTC)": { base: 2645.80, step: 1.8, decimals: 2 },
+            "SILVER (OTC)": { base: 31.45, step: 0.08, decimals: 2 },
+            "UK BRENT OIL (OTC)": { base: 73.85, step: 0.08, decimals: 2 },
+            "US CRUDE OIL (OTC)": { base: 70.20, step: 0.08, decimals: 2 },
+            "NATURAL GAS (OTC)": { base: 3.120, step: 0.008, decimals: 3 },
+            "US100 (OTC)": { base: 21240.00, step: 4.2, decimals: 2 },
+            "US500 (OTC)": { base: 5980.00, step: 4.2, decimals: 2 },
+            "DJI30 (OTC)": { base: 44250.00, step: 4.2, decimals: 2 },
+            "DAX30 (OTC)": { base: 19840.00, step: 4.2, decimals: 2 },
+            "FTSE100 (OTC)": { base: 8290.00, step: 4.2, decimals: 2 }
+        };
+
+        function getProfile(pair) {
+            return MARKET_PROFILES[pair] || { base: 1.08450, step: 0.00035, decimals: 5 };
+        }
+
+        function getBasePrice(pair) {
+            return getProfile(pair).base;
+        }
+
+        function getStepSize(pair) {
+            return getProfile(pair).step;
+        }
+
+        function getDecimals(pair) {
+            return getProfile(pair).decimals;
+        }
 
         function toggleWindow(show) {
             document.getElementById("candle-window").style.display = show ? "block" : "none";
@@ -457,54 +587,6 @@
                 document.getElementById("auth-err").style.display = "block";
                 document.getElementById("pass-field").value = "";
             }
-        }
-
-        function getBasePrice(pair) {
-            if (pair.includes("JPY")) return 152.450;
-            if (pair.includes("BDT")) return 119.500;
-            if (pair.includes("INR")) return 84.420;
-            if (pair.includes("BRL")) return 5.840;
-            if (pair.includes("MXN")) return 20.150;
-            if (pair.includes("TRY")) return 34.620;
-            if (pair.includes("ZAR")) return 18.120;
-            if (pair.includes("SGD")) return 1.342;
-            if (pair.includes("HKD")) return 7.785;
-            if (pair.includes("BTC")) return 96420.0;
-            if (pair.includes("ETH")) return 3420.5;
-            if (pair.includes("SOL")) return 215.4;
-            if (pair.includes("XRP")) return 1.482;
-            if (pair.includes("ADA")) return 0.945;
-            if (pair.includes("DOGE")) return 0.384;
-            if (pair.includes("LTC")) return 94.60;
-            if (pair.includes("LINK")) return 18.25;
-            if (pair.includes("TON")) return 5.74;
-            if (pair.includes("TRX")) return 0.214;
-            if (pair.includes("GOLD")) return 2645.8;
-            if (pair.includes("SILVER")) return 31.45;
-            if (pair.includes("OIL")) return 73.85;
-            if (pair.includes("GAS")) return 3.12;
-            if (pair.includes("US100")) return 21240.0;
-            if (pair.includes("US500")) return 5980.0;
-            if (pair.includes("DJI30")) return 44250.0;
-            if (pair.includes("DAX30")) return 19840.0;
-            if (pair.includes("FTSE100")) return 8290.0;
-            return 1.08450;
-        }
-
-        function getStepSize(pair) {
-            if (pair.includes("JPY") || pair.includes("BDT") || pair.includes("INR") || pair.includes("MXN") || pair.includes("TRY") || pair.includes("ZAR")) return 0.045;
-            if (pair.includes("BTC")) return 45.0;
-            if (pair.includes("ETH") || pair.includes("US100") || pair.includes("US500") || pair.includes("DJI30") || pair.includes("DAX30") || pair.includes("FTSE100")) return 4.2;
-            if (pair.includes("GOLD") || pair.includes("SOL") || pair.includes("LTC")) return 1.8;
-            if (pair.includes("SILVER") || pair.includes("OIL") || pair.includes("LINK") || pair.includes("TON")) return 0.08;
-            if (pair.includes("GAS") || pair.includes("XRP") || pair.includes("ADA") || pair.includes("DOGE") || pair.includes("TRX")) return 0.008;
-            return 0.00035;
-        }
-
-        function getDecimals(pair) {
-            if (pair.includes("BTC") || pair.includes("ETH") || pair.includes("GOLD") || pair.includes("SILVER") || pair.includes("OIL") || pair.includes("SOL") || pair.includes("LTC") || pair.includes("LINK") || pair.includes("TON") || pair.includes("US100") || pair.includes("US500") || pair.includes("DJI30") || pair.includes("DAX30") || pair.includes("FTSE100")) return 2;
-            if (pair.includes("JPY") || pair.includes("BDT") || pair.includes("INR") || pair.includes("BRL") || pair.includes("MXN") || pair.includes("TRY") || pair.includes("ZAR") || pair.includes("SGD") || pair.includes("HKD") || pair.includes("GAS")) return 3;
-            return 5;
         }
 
         function resetMarketCandles() {
@@ -587,15 +669,15 @@
             const h = canvas.height;
             ctx.clearRect(0, 0, w, h);
 
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
+            ctx.strokeStyle = "rgba(148, 163, 184, 0.08)";
             ctx.lineWidth = 1;
-            for (let gx = 25; gx < w; gx += 35) {
+            for (let gx = 28; gx < w; gx += 38) {
                 ctx.beginPath();
                 ctx.moveTo(gx, 0);
                 ctx.lineTo(gx, h);
                 ctx.stroke();
             }
-            for (let gy = 22; gy < h; gy += 26) {
+            for (let gy = 26; gy < h; gy += 30) {
                 ctx.beginPath();
                 ctx.moveTo(0, gy);
                 ctx.lineTo(w, gy);
@@ -615,36 +697,59 @@
             minP -= pad;
             maxP += pad;
 
-            const toY = (price) => h - 10 - ((price - minP) / (maxP - minP)) * (h - 28);
+            const toY = (price) => h - 12 - ((price - minP) / (maxP - minP)) * (h - 34);
 
-            const slotW = (w - 18) / candles.length;
-            const bodyW = Math.max(5, slotW * 0.56);
+            const slotW = (w - 20) / candles.length;
+            const bodyW = Math.max(5.5, slotW * 0.58);
 
             candles.forEach((c, idx) => {
                 const xCenter = 10 + idx * slotW + slotW / 2;
                 const isBull = c.close >= c.open;
-                const color = isBull ? "#0ecb81" : "#f6465d";
+                const isLast = idx === candles.length - 1;
+                const color = isBull ? "#10b981" : "#f43f5e";
+                const brightColor = isBull ? "#34d399" : "#fb7185";
 
                 const yHigh = toY(c.high);
                 const yLow = toY(c.low);
                 const yOpen = toY(c.open);
                 const yClose = toY(c.close);
 
-                ctx.strokeStyle = color;
-                ctx.lineWidth = 1.3;
+                ctx.save();
+                if (isLast) {
+                    ctx.shadowColor = isBull ? "rgba(52, 211, 153, 0.75)" : "rgba(251, 113, 133, 0.75)";
+                    ctx.shadowBlur = 10;
+                }
+
+                ctx.strokeStyle = isLast ? brightColor : color;
+                ctx.lineWidth = isLast ? 1.7 : 1.3;
                 ctx.beginPath();
                 ctx.moveTo(xCenter, yHigh);
                 ctx.lineTo(xCenter, yLow);
                 ctx.stroke();
 
                 const topY = Math.min(yOpen, yClose);
-                const bodyH = Math.max(2.5, Math.abs(yClose - yOpen));
-                ctx.fillStyle = color;
+                const bodyH = Math.max(3, Math.abs(yClose - yOpen));
+                const grad = ctx.createLinearGradient(0, topY, 0, topY + bodyH);
+                if (isBull) {
+                    grad.addColorStop(0, "#34d399");
+                    grad.addColorStop(1, "#059669");
+                } else {
+                    grad.addColorStop(0, "#fb7185");
+                    grad.addColorStop(1, "#e11d48");
+                }
+                ctx.fillStyle = grad;
                 ctx.fillRect(xCenter - bodyW / 2, topY, bodyW, bodyH);
 
-                if (idx === candles.length - 1) {
-                    ctx.strokeStyle = "rgba(0, 229, 255, 0.55)";
-                    ctx.setLineDash([3, 3]);
+                if (isLast) {
+                    ctx.strokeStyle = "#fde047";
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(xCenter - bodyW / 2, topY, bodyW, bodyH);
+                }
+                ctx.restore();
+
+                if (isLast) {
+                    ctx.strokeStyle = "rgba(0, 229, 255, 0.65)";
+                    ctx.setLineDash([4, 3]);
                     ctx.beginPath();
                     ctx.moveTo(0, yClose);
                     ctx.lineTo(w, yClose);
