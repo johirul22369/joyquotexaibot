@@ -1,440 +1,461 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JOY BOSS - Portal & Hack Overlay</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@900&family=Hind+Siliguri:wght@600;700&display=swap');
 
-    body {
-      background: #060911;
-      color: #eef6ff;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    /* Top Bar */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      background: #0c1322;
-      border-bottom: 1px solid rgba(0, 229, 255, 0.25);
-      position: sticky;
-      top: 0;
-      z-index: 30;
-    }
+        body {
+            background: radial-gradient(circle at center, #1a0b2e 0%, #05020a 100%);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Hind Siliguri', sans-serif;
+            color: #fff;
+        }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
 
-    .brand-title {
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: 0.6px;
-      color: #00e5ff;
-    }
+        /* Start Overlay for Audio Permission */
+        #overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 2, 10, 0.92);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+        #overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
 
-    .btn-cyber,
-    .btn-direct {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 13px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: transform 0.15s ease, opacity 0.2s ease;
-    }
+        .start-btn {
+            background: linear-gradient(135deg, #ffd700, #ff8c00, #ffd700);
+            background-size: 200% auto;
+            color: #111;
+            border: none;
+            padding: 18px 42px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+            animation: pulse 1.5s infinite, shine 3s linear infinite;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
 
-    .btn-cyber:active,
-    .btn-direct:active {
-      transform: scale(0.97);
-    }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+        }
 
-    .btn-cyber {
-      background: rgba(0, 229, 255, 0.14);
-      color: #00e5ff;
-      border: 1px solid rgba(0, 229, 255, 0.45);
-    }
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
 
-    .btn-direct {
-      background: linear-gradient(90deg, #00e5ff, #0077ff);
-      color: #031018;
-    }
+        /* Main Content */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
 
-    /* Main Frame Area */
-    .frame-container {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      min-height: calc(100vh - 54px);
-      background: #080d18;
-    }
+        .container.show {
+            opacity: 1;
+            transform: scale(1);
+        }
 
-    #portal-frame {
-      width: 100%;
-      height: 100%;
-      min-height: calc(100vh - 54px);
-      border: 0;
-      display: block;
-    }
+        .sub-title {
+            font-size: 1.3rem;
+            letter-spacing: 4px;
+            color: #00f3ff;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px #00f3ff;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
 
-    /* Fallback Overlay when iframe is blocked or fails */
-    .fallback-overlay {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      padding: 24px;
-      text-align: center;
-      background: radial-gradient(circle at top, rgba(0, 229, 255, 0.12), rgba(6, 9, 17, 0.96) 70%);
-      z-index: 10;
-    }
+        .main-title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            font-weight: 900;
+            background: linear-gradient(to bottom, #fff7cc 0%, #ffd700 40%, #b8860b 80%, #ffea75 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 5px 15px rgba(255, 215, 0, 0.5));
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
 
-    .fallback-overlay.active {
-      display: flex;
-    }
+        .year {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: clamp(4.5rem, 15vw, 9.5rem);
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff007f, #ffd700, #00f3ff, #ffd700);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientFlow 4s ease infinite, float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.6));
+        }
 
-    .fallback-card {
-      max-width: 420px;
-      width: 100%;
-      background: #0e1729;
-      border: 1px solid rgba(0, 229, 255, 0.3);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
-    }
+        .wish-box {
+            margin-top: 25px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            backdrop-filter: blur(8px);
+            padding: 18px 30px;
+            border-radius: 20px;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
 
-    .fallback-card h2 {
-      font-size: 16px;
-      color: #00e5ff;
-      margin-bottom: 8px;
-    }
+        .wish-text {
+            font-size: 1.25rem;
+            color: #f8f8f8;
+            line-height: 1.6;
+        }
 
-    .fallback-card p {
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: #c2d2e8;
-      margin-bottom: 16px;
-    }
+        .controls {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
 
-    /* Floating Hack / Signal Popup */
-    .hack-popup {
-      position: fixed;
-      right: 14px;
-      bottom: 16px;
-      width: 295px;
-      max-width: calc(100vw - 28px);
-      background: rgba(11, 18, 33, 0.96);
-      border: 1px solid rgba(0, 229, 255, 0.55);
-      border-radius: 14px;
-      padding: 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 18px rgba(0, 229, 255, 0.15);
-      z-index: 50;
-      display: none;
-    }
+        .btn-small {
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid #ffd700;
+            color: #ffd700;
+            padding: 8px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
 
-    .hack-popup.show {
-      display: block;
-    }
+        .btn-small:hover {
+            background: #ffd700;
+            color: #000;
+        }
 
-    .popup-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
 
-    .popup-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #00e5ff;
-      letter-spacing: 0.4px;
-    }
-
-    .popup-close {
-      background: transparent;
-      border: none;
-      color: #9fb2cc;
-      font-size: 18px;
-      line-height: 1;
-      cursor: pointer;
-      padding: 2px 6px;
-    }
-
-    .signal-box {
-      background: #070c17;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 10px;
-      font-size: 12.5px;
-    }
-
-    .signal-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
-
-    .signal-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .signal-label {
-      color: #8fa4c2;
-    }
-
-    .signal-val {
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .dir-up {
-      color: #00f59b;
-    }
-
-    .dir-down {
-      color: #ff4d6d;
-    }
-
-    .popup-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .popup-actions .btn-cyber,
-    .popup-actions .btn-direct {
-      flex: 1;
-      font-size: 12px;
-      padding: 8px 10px;
-    }
-
-    /* Floating Mini Badge when popup is minimized */
-    .floating-badge {
-      position: fixed;
-      right: 14px;
-      bottom: 16px;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #00e5ff, #0066ff);
-      color: #041018;
-      font-weight: 900;
-      font-size: 11px;
-      border: 2px solid #ffffff;
-      box-shadow: 0 8px 24px rgba(0, 229, 255, 0.35);
-      cursor: pointer;
-      z-index: 45;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-  </style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- Top Bar -->
-  <header class="top-bar">
-    <div class="brand-group">
-      <span class="brand-title">JOY BOSS</span>
-    </div>
-    <div class="top-actions">
-      <button type="button" class="btn-cyber" id="toggle-popup-btn">Hack Popup</button>
-      <a id="top-direct-btn" class="btn-direct" href="#" target="_blank" rel="noopener noreferrer">
-        Open Direct Portal
-      </a>
-    </div>
-  </header>
-
-  <!-- Main Content & iframe -->
-  <main class="frame-container">
-    <iframe
-      id="portal-frame"
-      src=""
-      title="Portal Frame"
-      referrerpolicy="no-referrer-when-downgrade"
-    ></iframe>
-
-    <!-- Fallback shown automatically if iframe is blocked or does not load -->
-    <div id="fallback-overlay" class="fallback-overlay">
-      <div class="fallback-card">
-        <h2>Frame Blocked / লোড হয়নি</h2>
-        <p>
-          নিরাপত্তা নীতির কারণে এই সাইটটি সরাসরি ফ্রেমের ভেতরে খুলতে পারছে না। নিচের বাটনে চাপ দিয়ে নতুন ট্যাবে পোর্টাল খুলুন এবং পাশের <strong>Hack Popup</strong> ব্যবহার করুন।
-        </p>
-        <a id="fallback-direct-btn" class="btn-direct" href="#" target="_blank" rel="noopener noreferrer">
-          Open Direct Portal
-        </a>
-      </div>
-    </div>
-  </main>
-
-  <!-- Floating Hack / Signal Popup -->
-  <aside id="hack-popup" class="hack-popup show" aria-label="Hack Overlay Popup">
-    <div class="popup-header">
-      <span class="popup-title">⚡ JOY BOSS SIGNAL OVERLAY</span>
-      <button type="button" class="popup-close" id="close-popup-btn" title="Minimize">×</button>
+    <!-- Start Screen -->
+    <div id="overlay">
+        <h2 style="color: #ffd700; margin-bottom: 20px; font-size: 1.8rem;">✨ ২০২৭ সালের শুভেচ্ছা বার্তা ✨</h2>
+        <button class="start-btn" onclick="startCelebration()">🎉 উদযাপন শুরু করুন 🎉</button>
     </div>
 
-    <div class="signal-box">
-      <div class="signal-row">
-        <span class="signal-label">Pair:</span>
-        <span class="signal-val" id="sig-pair">USD/CAD (OTC)</span>
-      </div>
-      <div class="signal-row">
-        <span class="signal-label">Timeframe:</span>
-        <span class="signal-val" id="sig-tf">1M</span>
-      </div>
-      <div class="signal-row">
-        <span class="signal-label">Action:</span>
-        <span class="signal-val dir-up" id="sig-dir">CALL ▲</span>
-      </div>
+    <!-- Fireworks Canvas -->
+    <canvas id="canvas"></canvas>
+
+    <!-- Main Greeting UI -->
+    <div class="container" id="mainContainer">
+        <div class="sub-title">✨ শুভ নববর্ষ ✨</div>
+        <h1 class="main-title">HAPPY NEW YEAR</h1>
+        <div class="year">2027</div>
+        
+        <div class="wish-box">
+            <p class="wish-text" id="wishText">
+                নতুন বছর ২০২৭ আপনার জীবনে বয়ে আনুক অনাবিল সুখ, শান্তি এবং সাফল্য। হ্যাপি নিউ ইয়ার ২০২৭!
+            </p>
+        </div>
+
+        <div class="controls">
+            <button class="btn-small" onclick="speakWish()">🔊 আবার শুনুন</button>
+            <button class="btn-small" onclick="toggleMusic()" id="musicBtn">🎵 মিউজিক: চালু</button>
+        </div>
     </div>
 
-    <div class="popup-actions">
-      <button type="button" class="btn-cyber" id="next-signal-btn">Next Signal</button>
-      <a id="popup-direct-btn" class="btn-direct" href="#" target="_blank" rel="noopener noreferrer">
-        Open Portal
-      </a>
-    </div>
-  </aside>
+    <script>
+        // --- 1. AUDIO SYNTHESIZER (No external MP3 needed!) ---
+        let audioCtx;
+        let isMusicPlaying = false;
+        let melodyInterval;
 
-  <!-- Minimized Bubble -->
-  <button type="button" id="floating-badge" class="floating-badge" title="Open Popup">
-    JOY<br/>POPUP
-  </button>
+        // "Happy New Year" / Festive Bell Melody Notes (Frequencies in Hz)
+        const melody = [
+            { note: 261.63, dur: 0.3 }, // C4
+            { note: 261.63, dur: 0.3 }, // C4
+            { note: 293.66, dur: 0.6 }, // D4
+            { note: 261.63, dur: 0.6 }, // C4
+            { note: 349.23, dur: 0.6 }, // F4
+            { note: 329.63, dur: 1.0 }, // E4
+            
+            { note: 261.63, dur: 0.3 }, // C4
+            { note: 261.63, dur: 0.3 }, // C4
+            { note: 293.66, dur: 0.6 }, // D4
+            { note: 261.63, dur: 0.6 }, // C4
+            { note: 392.00, dur: 0.6 }, // G4
+            { note: 349.23, dur: 1.0 }, // F4
 
-  <script>
-    // ১. আপনার রেফারেল / পোর্টাল লিংক এখানে দিন (সব বাটন ও ফ্রেমে একসাথে বসবে)
-    const PORTAL_URL = "https://broker-qx.pro/sign-up/?lid=2454797";
+            { note: 261.63, dur: 0.3 }, // C4
+            { note: 261.63, dur: 0.3 }, // C4
+            { note: 523.25, dur: 0.6 }, // C5
+            { note: 440.00, dur: 0.6 }, // A4
+            { note: 349.23, dur: 0.6 }, // F4
+            { note: 329.63, dur: 0.6 }, // E4
+            { note: 293.66, dur: 1.0 }, // D4
 
-    // ২. ডোমেইন রেফারেন্স (সার্ভারের Content-Security-Policy frame-ancestors এ নিজের ডোমেইন ব্যবহার করুন)
-    const ALLOWED_DOMAIN = window.location.origin;
+            { note: 466.16, dur: 0.3 }, // Bb4
+            { note: 466.16, dur: 0.3 }, // Bb4
+            { note: 440.00, dur: 0.6 }, // A4
+            { note: 349.23, dur: 0.6 }, // F4
+            { note: 392.00, dur: 0.6 }, // G4
+            { note: 349.23, dur: 1.2 }  // F4
+        ];
 
-    const frame = document.getElementById("portal-frame");
-    const fallbackOverlay = document.getElementById("fallback-overlay");
-    const topDirectBtn = document.getElementById("top-direct-btn");
-    const fallbackDirectBtn = document.getElementById("fallback-direct-btn");
-    const popupDirectBtn = document.getElementById("popup-direct-btn");
-
-    const hackPopup = document.getElementById("hack-popup");
-    const togglePopupBtn = document.getElementById("toggle-popup-btn");
-    const closePopupBtn = document.getElementById("close-popup-btn");
-    const floatingBadge = document.getElementById("floating-badge");
-    const nextSignalBtn = document.getElementById("next-signal-btn");
-
-    const sigPair = document.getElementById("sig-pair");
-    const sigDir = document.getElementById("sig-dir");
-
-    // সব সরাসরি লিংকে PORTAL_URL সেট করা
-    [topDirectBtn, fallbackDirectBtn, popupDirectBtn].forEach((el) => {
-      if (el) {
-        el.href = PORTAL_URL;
-        el.target = "_blank";
-        el.rel = "noopener noreferrer";
-      }
-    });
-
-    // iframe লোড শুরু করা
-    frame.src = PORTAL_URL;
-
-    let frameLoaded = false;
-
-    function showFallback() {
-      fallbackOverlay.classList.add("active");
-    }
-
-    frame.addEventListener("load", () => {
-      frameLoaded = true;
-      try {
-        const doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
-        if (!doc || !doc.body || doc.body.innerHTML.trim() === "") {
-          showFallback();
+        function playTone(freq, duration) {
+            if (!audioCtx || !isMusicPlaying) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            osc.type = 'triangle'; // Soft bell/chime tone
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            
+            gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
         }
-      } catch (err) {
-        // ক্রস-অরিজিন ব্লক বা X-Frame-Options থাকলে fallback দেখানো
-        showFallback();
-      }
-    });
 
-    frame.addEventListener("error", () => {
-      showFallback();
-    });
+        function startBackgroundMusic() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            isMusicPlaying = true;
+            let step = 0;
 
-    // ৩.৫ সেকেন্ডের মধ্যে লোড না হলে fallback দেখানো
-    setTimeout(() => {
-      if (!frameLoaded) {
-        showFallback();
-      }
-    }, 3500);
+            function nextNote() {
+                if (!isMusicPlaying) return;
+                const current = melody[step];
+                playTone(current.note, current.dur * 1.2);
+                step = (step + 1) % melody.length;
+                melodyInterval = setTimeout(nextNote, current.dur * 650);
+            }
+            nextNote();
+        }
 
-    // Popup toggle logic
-    function openPopup() {
-      hackPopup.classList.add("show");
-      floatingBadge.style.display = "none";
-    }
+        function toggleMusic() {
+            const btn = document.getElementById('musicBtn');
+            if (isMusicPlaying) {
+                isMusicPlaying = false;
+                clearTimeout(melodyInterval);
+                btn.innerText = '🔇 মিউজিক: বন্ধ';
+            } else {
+                startBackgroundMusic();
+                btn.innerText = '🎵 মিউজিক: চালু';
+            }
+        }
 
-    function hidePopup() {
-      hackPopup.classList.remove("show");
-      floatingBadge.style.display = "flex";
-    }
+        // --- 2. VOICE OVER (Text-to-Speech) ---
+        function speakWish() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                
+                // English + Bangla energetic greeting
+                const text = "Happy New Year! Happy New Year 2027! নতুন বছর ২০২৭ আপনার জীবনে বয়ে আনুক অনাবিল সুখ, শান্তি এবং সাফল্য। সবাইকে হ্যাপি নিউ ইয়ার!";
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Try to pick a Bengali or pleasant voice
+                const voices = window.speechSynthesis.getVoices();
+                const bnVoice = voices.find(v => v.lang.includes('bn'));
+                if (bnVoice) utterance.voice = bnVoice;
+                
+                utterance.rate = 0.95;
+                utterance.pitch = 1.1;
+                utterance.volume = 1;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
 
-    floatingBadge.style.display = "none";
+        // Preload voices
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 
-    togglePopupBtn.addEventListener("click", () => {
-      if (hackPopup.classList.contains("show")) {
-        hidePopup();
-      } else {
-        openPopup();
-      }
-    });
+        // --- 3. START CELEBRATION ---
+        function startCelebration() {
+            document.getElementById('overlay').classList.add('hidden');
+            document.getElementById('mainContainer').classList.add('show');
+            
+            startBackgroundMusic();
+            setTimeout(speakWish, 600);
+            
+            // Launch initial burst of fireworks
+            for(let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    fireworks.push(new Firework(
+                        Math.random() * canvas.width,
+                        canvas.height,
+                        Math.random() * canvas.width,
+                        Math.random() * (canvas.height * 0.5)
+                    ));
+                }, i * 300);
+            }
+        }
 
-    closePopupBtn.addEventListener("click", hidePopup);
-    floatingBadge.addEventListener("click", openPopup);
+        // --- 4. FIREWORKS ANIMATION ---
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
 
-    // Sample signal switcher
-    const pairs = ["USD/CAD (OTC)", "EUR/USD (OTC)", "GBP/JPY (OTC)", "AUD/USD (OTC)"];
-    let idx = 0;
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
 
-    nextSignalBtn.addEventListener("click", () => {
-      idx = (idx + 1) % pairs.length;
-      const isCall = idx % 2 === 0;
-      sigPair.textContent = pairs[idx];
-      sigDir.textContent = isCall ? "CALL ▲" : "PUT ▼";
-      sigDir.className = "signal-val " + (isCall ? "dir-up" : "dir-down");
-    });
+        class Firework {
+            constructor(sx, sy, tx, ty) {
+                this.x = sx;
+                this.y = sy;
+                this.sx = sx;
+                this.sy = sy;
+                this.tx = tx;
+                this.ty = ty;
+                this.distanceToTarget = Math.hypot(tx - sx, ty - sy);
+                this.distanceTraveled = 0;
+                this.angle = Math.atan2(ty - sy, tx - sx);
+                this.speed = 3;
+                this.acceleration = 1.05;
+                this.hue = Math.random() * 360;
+            }
+            update(index) {
+                this.speed *= this.acceleration;
+                const vx = Math.cos(this.angle) * this.speed;
+                const vy = Math.sin(this.angle) * this.speed;
+                this.distanceTraveled = Math.hypot(this.x + vx - this.sx, this.y + vy - this.sy);
 
-    console.log("Portal initialized:", PORTAL_URL, "Origin:", ALLOWED_DOMAIN);
-  </script>
+                if (this.distanceTraveled >= this.distanceToTarget) {
+                    createParticles(this.tx, this.ty, this.hue);
+                    fireworks.splice(index, 1);
+                } else {
+                    this.x += vx;
+                    this.y += vy;
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = `hsl(${this.hue}, 100%, 60%)`;
+                ctx.fill();
+            }
+        }
+
+        class Particle {
+            constructor(x, y, hue) {
+                this.x = x;
+                this.y = y;
+                this.angle = Math.random() * Math.PI * 2;
+                this.speed = Math.random() * 7 + 1;
+                this.friction = 0.95;
+                this.gravity = 0.08;
+                this.hue = hue + (Math.random() * 40 - 20);
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.01;
+            }
+            update(index) {
+                this.speed *= this.friction;
+                this.x += Math.cos(this.angle) * this.speed;
+                this.y += Math.sin(this.angle) * this.speed + this.gravity;
+                this.alpha -= this.decay;
+
+                if (this.alpha <= this.decay) {
+                    particles.splice(index, 1);
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2.2, 0, Math.PI * 2);
+                ctx.fillStyle = `hsl(${this.hue}, 100%, 60%)`;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        let fireworks = [];
+        let particles = [];
+
+        function createParticles(x, y, hue) {
+            for (let i = 0; i < 65; i++) {
+                particles.push(new Particle(x, y, hue));
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.fillStyle = 'rgba(5, 2, 10, 0.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            if (Math.random() < 0.05) {
+                fireworks.push(new Firework(
+                    Math.random() * canvas.width,
+                    canvas.height,
+                    Math.random() * canvas.width,
+                    Math.random() * (canvas.height * 0.5)
+                ));
+            }
+
+            fireworks.forEach((fw, i) => { fw.update(i); fw.draw(); });
+            particles.forEach((p, i) => { p.update(i); p.draw(); });
+        }
+
+        // Click anywhere to launch fireworks
+        canvas.addEventListener('click', (e) => {
+            fireworks.push(new Firework(canvas.width / 2, canvas.height, e.clientX, e.clientY));
+        });
+
+        animate();
+    </script>
 </body>
 </html>
